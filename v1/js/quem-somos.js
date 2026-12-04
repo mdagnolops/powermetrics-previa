@@ -53,35 +53,51 @@
     const nEl = $('.dial-n', dial), verboEl = $('.dial-verbo', dial), extraEl = $('.dial-extra', dial);
     const faixa = $$('.equipe-faixa span', equipe);
     const fioSvg = $('.equipe-fio', equipe);
-    const linhas = $$('.fio-linha', fioSvg), pulsos = $$('.fio-pulso', fioSvg);
-    const NOMES = { '01': 'Consultoria', '02': 'Power BI', '03': 'Aplicativos', '04': 'IA', '05': 'Marketing' };
+    // um fio e um pulso por frente (até 5: o comercial atende todas)
+    const NS = 'http://www.w3.org/2000/svg';
+    const linhas = [], pulsos = [];
+    for (let i = 0; i < arcos.length; i++) {
+      const l = document.createElementNS(NS, 'path'); l.setAttribute('class', 'fio-linha'); fioSvg.append(l); linhas.push(l);
+    }
+    for (let i = 0; i < arcos.length; i++) {
+      const c = document.createElementNS(NS, 'circle'); c.setAttribute('class', 'fio-pulso'); c.setAttribute('r', '4'); fioSvg.append(c); pulsos.push(c);
+    }
+    const centro = Object.fromEntries(arcos.map((a) => [a.dataset.frente, parseFloat(a.dataset.centro)]));
+    const bloco = Object.fromEntries(arcos.map((a) => [a.dataset.frente, a.dataset.bloco]));
     const largo = matchMedia('(min-width: 1100px)');
-    let foco = null, sobre = null, visivel = false, rodando = false, inicioFio = 0, giro = 0;
+    let foco = null, sobre = null, visivel = false, rodando = false, inicioFio = 0, giro = 0, fiosDe = [];
 
     // na grade, as pessoas alternam: ímpares à esquerda do anel, pares à direita
     const naEsquerda = (p) => pessoas.indexOf(p) % 2 === 0;
+    const frentesDe = (p) => (p ? p.dataset.frentes.split(',').filter(Boolean) : []);
 
     const definirFoco = (p) => {
       if (p === foco) return;
       foco?.classList.remove('foco');
       foco = p;
       equipe.classList.toggle('com-foco', Boolean(p));
-      const frentes = p ? p.dataset.frentes.split(',') : [];
+      const frentes = frentesDe(p);
       arcos.forEach((a) => a.classList.toggle('aceso', frentes.includes(a.dataset.frente)));
       faixa.forEach((s) => s.classList.toggle('acesa', frentes.includes(s.dataset.frente)));
+      fiosDe = [];
       if (p) {
         p.classList.add('foco');
-        nEl.textContent = frentes.join(' · ');
-        verboEl.textContent = frentes.map((f) => NOMES[f]).join(' + ');
+        const blocos = [...new Set(frentes.map((f) => bloco[f]))];
+        nEl.textContent = frentes.length ? frentes.join(' · ') : 'Bastidores';
+        verboEl.textContent = frentes.length === arcos.length ? 'Todas as frentes' : (blocos.join(' + ') || 'Administrativo');
         extraEl.textContent = p.dataset.especialidade;
-        // o anel gira até as frentes da pessoa ficarem viradas pra ela (9h pra quem está à esquerda, 3h à direita).
-        // Com duas frentes, mira no meio das duas: assim os dois arcos ficam do lado dela e cada um ganha um fio.
+        // o anel gira até as frentes da pessoa ficarem viradas pra ela (9h pra quem está à esquerda, 3h à direita),
+        // mirando no meio delas; quem atende todas não faz o anel girar
         let sx = 0, sy = 0;
-        frentes.forEach((f) => { const a = ((-90 + (Number(f) - 1) * 72) * Math.PI) / 180; sx += Math.cos(a); sy += Math.sin(a); });
-        const meio = (Math.atan2(sy, sx) * 180) / Math.PI;
-        const alvo = (naEsquerda(p) ? 180 : 0) - meio;
-        giro += (((alvo - giro) % 360) + 540) % 360 - 180;
-        roda.style.setProperty('--giro', `${giro}deg`);
+        frentes.forEach((f) => { const a = (centro[f] * Math.PI) / 180; sx += Math.cos(a); sy += Math.sin(a); });
+        const lado = naEsquerda(p) ? 180 : 0;
+        if (frentes.length && Math.hypot(sx, sy) > 0.5) {
+          const alvo = lado - (Math.atan2(sy, sx) * 180) / Math.PI;
+          giro += (((alvo - giro) % 360) + 540) % 360 - 180;
+          roda.style.setProperty('--giro', `${giro}deg`);
+        }
+        // fio só pros arcos que ficam do lado da pessoa (os outros acendem sem fio, pra o fio não cruzar o anel)
+        fiosDe = frentes.filter((f) => Math.cos(((centro[f] + giro - lado) * Math.PI) / 180) > 0.05);
       } else {
         nEl.textContent = '5 frentes';
         verboEl.textContent = 'Um time só';
@@ -95,26 +111,23 @@
     const pontoArco = (frente) => {
       const r = dial.getBoundingClientRect();
       const g = parseFloat(getComputedStyle(roda).getPropertyValue('--giro')) || 0;
-      const ang = ((-90 + (Number(frente) - 1) * 72 + g) * Math.PI) / 180;
+      const ang = ((centro[frente] + g) * Math.PI) / 180;
       const raio = (140 / 320) * r.width;
-      return [r.left + r.width / 2 + Math.cos(ang) * raio, r.top + r.height / 2 + Math.sin(ang) * raio, r.left + r.width / 2];
+      return [r.left + r.width / 2 + Math.cos(ang) * raio, r.top + r.height / 2 + Math.sin(ang) * raio];
     };
 
     const desenhar = (agora) => {
-      if (!foco || !largo.matches || reduzido) { fioSvg.classList.remove('ligado'); return; }
+      if (!foco || !fiosDe.length || !largo.matches || reduzido) { fioSvg.classList.remove('ligado'); return; }
       fioSvg.classList.add('ligado');
       const foto = fotos[pessoas.indexOf(foco)].getBoundingClientRect();
       const esq = naEsquerda(foco);
       const sx = esq ? foto.right : foto.left, sy = foto.top + foto.height * 0.5;
-      const frentes = foco.dataset.frentes.split(',');
       const t = clamp((agora - inicioFio) / 800, 0, 1), ease = 1 - Math.pow(1 - t, 3);
       linhas.forEach((linha, i) => {
-        const f = frentes[i];
-        const mostra = Boolean(f);
-        let ax = 0, ay = 0;
-        if (f) [ax, ay] = pontoArco(f);
-        linha.style.display = pulsos[i].style.display = mostra ? '' : 'none';
-        if (!mostra) return;
+        const f = fiosDe[i];
+        linha.style.display = pulsos[i].style.display = f ? '' : 'none';
+        if (!f) return;
+        const [ax, ay] = pontoArco(f);
         const dx = ax - sx;
         linha.setAttribute('d', `M${sx.toFixed(1)} ${sy.toFixed(1)} C${(sx + dx * 0.5).toFixed(1)} ${sy.toFixed(1)} ${(ax - dx * 0.3).toFixed(1)} ${ay.toFixed(1)} ${ax.toFixed(1)} ${ay.toFixed(1)}`);
         const len = linha.getTotalLength();

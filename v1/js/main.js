@@ -37,6 +37,14 @@ const assinaturaDir = $('.assinatura-dir');
 const spanEsq = assinaturaEsq.firstElementChild;
 const spanDir = assinaturaDir.firstElementChild;
 let alturaAssinatura = 0, assinaturaVisivel = false;
+// No fim, as peças se fundem no símbolo oficial (o chevron liso do logo novo do Grupo).
+const simboloLiso = document.createElement('img');
+simboloLiso.className = 'simbolo-liso';
+simboloLiso.src = 'assets/simbolo-powermetrics.svg';
+simboloLiso.alt = '';
+simboloLiso.setAttribute('aria-hidden', 'true');
+palco.append(simboloLiso);
+let fusaoAnterior = -1;
 
 // ---------- utilidades ----------
 const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -875,7 +883,7 @@ function atualizarTextos(giro, pesoAnel) {
     if (!estreito) {
       naTela(vAncora.set(0.02, Y_PONTA, 0), tAncora); // fundo do V
       naTela(vAncora.set(1.4, Y_PONTA, 0), tRotulo);  // ponta
-      const xEsq = Math.max(0, tAncora[0] - 12);
+      const xEsq = Math.max(0, tAncora[0] - 34); // folga pro braço do chevron liso
       const xDir = tRotulo[0] + 14;
       Object.assign(assinaturaEsq.style, { left: '0px', width: `${xEsq.toFixed(1)}px`, top: `${(tAncora[1] - h / 2).toFixed(1)}px`, height: `${h}px` });
       Object.assign(assinaturaDir.style, { left: `${xDir.toFixed(1)}px`, width: `${Math.max(0, L - xDir).toFixed(1)}px`, top: `${(tRotulo[1] - h / 2).toFixed(1)}px`, height: `${h}px` });
@@ -890,6 +898,27 @@ function atualizarTextos(giro, pesoAnel) {
     }
     spanEsq.style.opacity = spanDir.style.opacity = ra.toFixed(3);
     spanEsq.style.filter = spanDir.style.filter = ra < 0.99 ? `blur(${((1 - ra) * 8).toFixed(1)}px)` : 'none';
+  }
+
+  // fusão: as células somem e o símbolo liso aparece exatamente onde elas estão
+  const fusao = reduzido ? 1 : entraSai(etapa(p, 0.71, 0.8));
+  if (fusao > 0.001) {
+    naTela(vAncora.set((0 - CX) * PX, -(0 - CY) * PX + Y_SIMBOLO, 0), tAncora);      // canto de cima, à esquerda
+    naTela(vAncora.set((164 - CX) * PX, -(310 - CY) * PX + Y_SIMBOLO, 0), tRotulo);  // canto de baixo, à direita
+    const w = tRotulo[0] - tAncora[0], h = tRotulo[1] - tAncora[1];
+    simboloLiso.style.transform = `translate3d(${tAncora[0].toFixed(1)}px, ${tAncora[1].toFixed(1)}px, 0)`;
+    simboloLiso.style.width = `${w.toFixed(1)}px`;
+    simboloLiso.style.height = `${h.toFixed(1)}px`;
+  }
+  if (Math.abs(fusao - fusaoAnterior) > 0.001) {
+    fusaoAnterior = fusao;
+    simboloLiso.style.opacity = fusao.toFixed(3);
+    for (const m of [malha.material, espelho.material]) {
+      const transparente = fusao > 0.001;
+      if (m.transparent !== transparente) { m.transparent = transparente; m.needsUpdate = true; }
+      m.opacity = 1 - fusao;
+    }
+    malha.visible = espelho.visible = fusao < 0.999;
   }
 
   // títulos

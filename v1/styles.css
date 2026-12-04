@@ -4,6 +4,13 @@
    Tipografia: Archivo (títulos expandidos a 125%) + IBM Plex Mono nos rótulos. Estudo em _estudos/tipografia.html.
    Para trocar a fonte depois, basta mudar --f-titulo, --f-texto e --largo. */
 
+/* Fractul: fonte da marca (kit "Fontes e paleta"), servida pelo próprio site. */
+@font-face { font-family: "Fractul"; src: url("assets/fontes/Fractul-Regular.woff2") format("woff2"); font-weight: 100 449; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fractul"; src: url("assets/fontes/Fractul-Medium.woff2") format("woff2"); font-weight: 450 549; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fractul"; src: url("assets/fontes/Fractul-SemiBold.woff2") format("woff2"); font-weight: 550 649; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fractul"; src: url("assets/fontes/Fractul-Bold.woff2") format("woff2"); font-weight: 650 749; font-style: normal; font-display: swap; }
+@font-face { font-family: "Fractul"; src: url("assets/fontes/Fractul-ExtraBold.woff2") format("woff2"); font-weight: 750 900; font-style: normal; font-display: swap; }
+
 :root {
   --laranja: #F58434;
   --laranja-escuro: #D9691C;
@@ -30,10 +37,14 @@
   --texto-fraco: #9BA2B0;
   --texto-mudo: #737985;
 
-  --f-titulo: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-texto: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-titulo: "Fractul", "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-texto: "Open Sans", "Helvetica Neue", Arial, sans-serif;
   --f-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
-  --largo: 125%;
+  --largo: 100%;
+  --bordo: #5C0F22;
+  --bordo-2: #7A1A33;
+  --bordo-3: #3E0916;
+  --preto-marca: #282829;
 
   --ease: cubic-bezier(.16, .84, .44, 1);
   --mola: cubic-bezier(.16, 1, .3, 1);
@@ -223,7 +234,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 }
 .topo-solido .topo::before { opacity: 0; }
 .marca { justify-self: start; display: block; line-height: 0; border-radius: 6px; }
-.marca img { height: 34px; width: auto; }
+.marca img { height: 46px; width: auto; }
 
 .nav { display: flex; align-items: center; gap: 2px; }
 .nav-link {
@@ -509,7 +520,7 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 .trilhos li:hover img { opacity: .95; }
 @keyframes trilho { to { transform: translateX(-50%); } }
 
-.numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(52px, 7vw, 88px); border-top: 1px solid var(--borda); }
+.numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(52px, 7vw, 88px); border-top: 1px solid var(--borda); }
 .numero { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 12px; padding: 30px 28px 0; border-left: 1px solid var(--borda); }
 .numero:first-child { border-left: 0; padding-left: 0; }
 .numero dd {
@@ -1307,4 +1318,175 @@ h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
   .trilho-lista { animation: none !important; }
   .js [data-revelar] { opacity: 1; transform: none; }
   .js .frases[data-foco] .frase { opacity: 1; }
+}
+
+/* ======================================================================
+   v15 · material da PowerMetrics (dez/2026): marca nova, bordô, conteúdo real
+   ====================================================================== */
+
+/* títulos em Fractul: tracking menos agressivo que o da Archivo expandida */
+.titulo, .titulo-secao, .titulo-pagina, .assinatura strong, .numero dd, .ficha h3, .dial-verbo { letter-spacing: -0.025em; }
+
+/* logos autorizados: uma linha fixa que termina em "e mais de 290" */
+.logos { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(24px, 4vw, 64px); }
+.logos img { height: var(--h, 44px); width: auto; opacity: .62; transition: opacity .3s; }
+.logos li:hover img { opacity: 1; }
+.logos-mais { display: grid; gap: 2px; padding: 12px 20px; border-radius: 999px; border: 1px dashed rgba(245, 132, 52, 0.55); text-align: center; }
+.logos-mais strong { font: 700 17px/1.1 var(--f-titulo); color: var(--laranja-claro); }
+.logos-mais span { font: 500 10.5px/1.2 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-fraco); }
+
+/* crescimento fragmentado */
+.frase-texto { font-family: var(--f-titulo); font-weight: 500; font-size: clamp(22px, 3.1vw, 46px); line-height: 1.16; letter-spacing: -0.02em; color: var(--texto-suave); text-wrap: balance; transition: color .4s; }
+.frase.foco .frase-texto, .frase:hover .frase-texto { color: var(--texto); }
+.frase-voce .frase-texto { font-weight: 700; }
+.frase-voce.foco .frase-texto { background: var(--brasa-texto); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.frase-voce .frase-frente { color: var(--laranja); }
+.dores-fecho strong { display: block; margin-top: 10px; font-family: var(--f-titulo); font-weight: 700; font-size: clamp(20px, 2vw, 28px); line-height: 1.2; color: var(--texto); }
+
+/* frentes: legenda dos 3 blocos e fichas */
+.blocos-legenda { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.blocos-legenda li { display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--borda-media); font: 500 12px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave); }
+.blocos-legenda b { font-weight: 500; color: var(--laranja); }
+.ficha-celulas li b { display: block; font-family: var(--f-titulo); font-weight: 700; color: var(--texto); }
+.ficha-celulas li span { color: var(--texto-suave); }
+.ficha-prazo { font: 500 12px/1.3 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--texto-fraco); }
+.ficha-prazo b { color: var(--laranja-claro); font-weight: 500; }
+.pmas-pilares { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.pmas-pilares li { padding: 7px 12px; border-radius: 999px; background: rgba(245, 132, 52, 0.1); border: 1px solid rgba(245, 132, 52, 0.35); font: 600 13px/1 var(--f-texto); color: var(--laranja-claro); }
+.pmas-fases { list-style: none; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; counter-reset: fase; }
+.pmas-fases li { counter-increment: fase; display: grid; gap: 4px; padding: 10px 8px; border-radius: 8px; background: linear-gradient(180deg, rgba(122, 26, 51, 0.55), rgba(92, 15, 34, 0.35)); border: 1px solid rgba(255, 255, 255, 0.06); }
+.pmas-fases li::before { content: counter(fase, decimal-leading-zero); font: 500 10px/1 var(--f-mono); color: var(--laranja); }
+.pmas-fases b { font: 700 12.5px/1.15 var(--f-titulo); color: var(--texto); }
+.pmas-fases span { font: 400 11px/1.25 var(--f-texto); color: var(--texto-fraco); }
+.pmas-fases li:last-child { background: linear-gradient(180deg, rgba(245, 132, 52, 0.35), rgba(226, 82, 31, 0.2)); }
+
+/* telas reais na esteira */
+.tela { width: 100%; margin: 0; border-radius: 12px; overflow: hidden; background: #0C0D10; border: 1px solid var(--borda-forte); box-shadow: 0 0 0 1px rgba(0, 0, 0, .3); }
+.tela-barra { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #1C1D21; border-bottom: 1px solid var(--borda); }
+.tela-barra i { width: 8px; height: 8px; border-radius: 50%; background: #3A3E46; }
+.tela-barra em { margin-left: 10px; font: 500 10.5px/1 var(--f-mono); font-style: normal; letter-spacing: .06em; color: var(--texto-fraco); }
+.tela img { display: block; width: 100%; height: auto; }
+.estacao.aceso .tela { border-color: rgba(245, 132, 52, 0.45); }
+.tela-celular { width: min(100%, 236px); padding: 8px; }
+.tela-celular img { display: block; width: 100%; height: auto; border-radius: 28px; }
+.esteira-ativa .estacao:has(.tela) { width: clamp(400px, 44vw, 640px); }
+
+/* o ciclo (Flywheel) em bordô */
+.roda { background: radial-gradient(ellipse 70% 60% at 50% 60%, var(--bordo-2), var(--bordo) 55%, var(--bordo-3)); border-block: 1px solid rgba(255, 255, 255, 0.06); overflow: hidden; }
+.roda .titulo-secao em { background: none; color: var(--laranja); -webkit-text-fill-color: var(--laranja); }
+.roda-palco { position: relative; width: min(100% - 2 * var(--margem), 980px); margin-inline: auto; display: grid; place-items: center; }
+.flywheel { width: min(100%, 520px); height: auto; overflow: visible; }
+.fw-borda { fill: rgba(255, 255, 255, 0.05); }
+.fw-gira { transform-origin: 250px 250px; animation: fw-gira 60s linear infinite; }
+.fw-gira-ao-contrario { transform-origin: 250px 250px; animation: fw-gira 90s linear infinite reverse; }
+@keyframes fw-gira { to { transform: rotate(1turn); } }
+.fw-fase { font: 800 21px/1 var(--f-titulo); fill: #fff; letter-spacing: .01em; }
+.fw-seta { fill: rgba(255, 255, 255, 0.85); }
+.fw-estagio { font: 500 9.5px/1 var(--f-mono); letter-spacing: .2em; fill: rgba(255, 255, 255, 0.55); }
+.fw-meio { fill: #7A1A33; stroke: #5C0F22; stroke-width: 2; }
+.fw-acao { font: 700 13px/1 var(--f-titulo); fill: #fff; }
+.fw-centro { fill: #fff; }
+.fw-centro-olho { font: 500 9px/1 var(--f-mono); letter-spacing: .22em; fill: var(--laranja); }
+.fw-centro-nome { font: 800 31px/1 var(--f-titulo); fill: var(--bordo); }
+.roda-nota { position: absolute; max-width: 230px; display: grid; gap: 6px; padding: 16px 18px; border-radius: var(--raio-m); background: rgba(30, 6, 13, 0.55); border: 1px solid rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.roda-nota b { font: 800 18px/1 var(--f-titulo); color: var(--laranja); }
+.roda-nota span { font-size: 14.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.85); }
+.roda-nota-1 { left: 0; top: 6%; }
+.roda-nota-2 { right: 0; top: 42%; }
+.roda-nota-3 { left: 2%; bottom: 4%; }
+
+/* caso real */
+.caso-cabeca { display: grid; gap: 18px; margin-bottom: clamp(32px, 4vw, 52px); }
+.caso-video { position: relative; margin: 0; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; border: 1px solid var(--borda-media); background: radial-gradient(ellipse at 30% 30%, var(--bordo-2), var(--bordo) 50%, #1A0509); }
+.caso-video video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.caso-video figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: grid; justify-items: start; gap: 8px; padding: clamp(20px, 3vw, 40px); background: linear-gradient(to top, rgba(10, 2, 5, .85), transparent); pointer-events: none; }
+.caso-video:not(.caso-video-vazio) figcaption { background: none; padding: 16px 20px; inset: 0 auto auto 0; font: 500 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; }
+.caso-video figcaption strong { font: 800 clamp(26px, 3vw, 42px)/1 var(--f-titulo); }
+.caso-video figcaption small { max-width: 52ch; font-size: 15px; color: rgba(255, 255, 255, .8); }
+
+/* conversa: avatar com o símbolo */
+.conversa-avatar { display: grid; place-items: center; grid-template: none; }
+.conversa-avatar img { width: 15px; height: auto; }
+
+/* chamada final em bordô */
+.cta-bordo { background: radial-gradient(ellipse 55% 70% at 50% 60%, var(--bordo-2), var(--bordo) 55%, var(--bordo-3)); }
+.cta-bordo .titulo-secao em { background: none; color: var(--laranja); -webkit-text-fill-color: var(--laranja); }
+.cta-bordo .apoio { color: rgba(255, 255, 255, 0.85); }
+.cta-bordo .cta-simbolo rect { fill: #FFB36B; }
+
+/* quem somos: manifesto que acende linha por linha */
+.manifesto { background: linear-gradient(180deg, var(--bordo-3), var(--bordo) 30%, var(--bordo) 70%, var(--bordo-3)); }
+.manifesto-linhas { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: clamp(18px, 3vh, 34px); }
+.manifesto-linha { font: 700 clamp(26px, 3.6vw, 54px)/1.12 var(--f-titulo); letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.22); max-width: 26ch; transition: color .6s var(--ease); text-wrap: balance; }
+.manifesto-linha.foco, .manifesto-linha.lida { color: #fff; }
+.manifesto-final em { font-style: normal; color: var(--laranja); }
+.reduzido .manifesto-linha, html:not(.js) .manifesto-linha { color: #fff; }
+
+/* quem somos: o Jeito PowerMetrics em cartões que se empilham */
+.jeito-cabeca { display: grid; gap: 18px; margin-bottom: clamp(32px, 4vw, 56px); }
+.jeito-lista { list-style: none; padding: 0; display: grid; gap: 24px; }
+.jeito-cartao {
+  position: sticky; top: calc(var(--topo-h) + 24px + var(--i, 0) * 16px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 28px; align-items: baseline;
+  padding: clamp(26px, 3.5vw, 48px); border-radius: var(--raio);
+  background: linear-gradient(135deg, #24262B, #1A1B1F); border: 1px solid var(--borda-media);
+  box-shadow: 0 -18px 40px -24px rgba(0, 0, 0, .8);
+}
+.jeito-cartao:nth-child(1) { --i: 0; } .jeito-cartao:nth-child(2) { --i: 1; } .jeito-cartao:nth-child(3) { --i: 2; } .jeito-cartao:nth-child(4) { --i: 3; } .jeito-cartao:nth-child(5) { --i: 4; }
+.jeito-cartao:nth-child(even) { background: linear-gradient(135deg, var(--bordo-2), var(--bordo)); }
+.jeito-n { grid-row: span 2; font: 800 clamp(44px, 6vw, 88px)/0.9 var(--f-titulo); color: var(--laranja); }
+.jeito-cartao h3 { font: 800 clamp(24px, 2.8vw, 40px)/1.08 var(--f-titulo); letter-spacing: -0.02em; }
+.jeito-cartao p { max-width: 58ch; font-size: 17px; line-height: 1.6; color: rgba(255, 255, 255, 0.82); }
+.causa { margin-top: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.causa p { display: grid; gap: 12px; align-content: start; padding-top: 22px; border-top: 2px solid var(--laranja); font-size: 16.5px; line-height: 1.6; color: var(--texto-suave); }
+.causa strong { font: 700 clamp(21px, 2vw, 28px)/1.2 var(--f-titulo); color: var(--texto); }
+
+/* equipe sem foto (as fotos ainda não chegaram): monograma da marca */
+.pessoa-sem-foto { display: grid; place-items: center; background: radial-gradient(circle at 70% 25%, var(--bordo-2), var(--bordo) 55%, #2A0710); }
+.pessoa-sem-foto span { font: 800 clamp(48px, 6vw, 84px)/1 var(--f-titulo); color: rgba(255, 255, 255, 0.92); letter-spacing: -0.03em; }
+.pessoa-sem-foto img { position: absolute; right: 14px; bottom: 14px; width: 18px; height: auto; opacity: .9; filter: none !important; transform: none !important; }
+.pessoa.foco .pessoa-sem-foto { background: radial-gradient(circle at 70% 25%, #FFB36B, #F58434 45%, #B4410F); }
+.pessoa-nome { display: flex; align-items: center; gap: 8px; }
+.pessoa-link { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 5px; background: rgba(255, 255, 255, 0.08); font: 700 11px/1 var(--f-texto); color: var(--texto-suave); text-decoration: none; }
+.pessoa-link:hover { background: var(--laranja); color: #1B0A02; }
+.pessoa-bio { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--texto-fraco); }
+
+/* artigo e rodapé */
+.artigo-autor { font-size: 15px; color: var(--texto-suave); }
+.artigo-autor a { color: var(--texto); font-weight: 600; text-decoration-color: rgba(245, 132, 52, .6); }
+.rodape-slogan { font: 700 17px/1.3 var(--f-titulo); color: var(--texto) !important; }
+.rodape-redes { flex-wrap: wrap; }
+.rodape-col br { display: block; }
+
+@media (max-width: 1099px) {
+  .roda-nota { position: static; max-width: none; }
+  .roda-palco { gap: 10px; grid-template-columns: 1fr; }
+  .flywheel { margin-bottom: 14px; }
+  .causa { grid-template-columns: 1fr; }
+}
+@media (max-width: 759px) {
+  .marca img { height: 34px; }
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .numero:nth-child(3) { grid-column: auto; margin-top: 0; border-top: 0; }
+  .numero:nth-child(3), .numero:nth-child(4) { padding-top: 26px; }
+  .numero:nth-child(3) { border-left: 0; padding-left: 0; }
+  .logos { gap: 22px 30px; }
+  .logos img { height: calc(var(--h, 44px) * .8); }
+  .pmas-fases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jeito-cartao { grid-template-columns: 1fr; }
+  .jeito-n { grid-row: auto; }
+  .barra-celular { grid-template-columns: 1fr; }
+  .esteira-ativa .estacao:has(.tela) { width: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-gira, .fw-gira-ao-contrario { animation: none; }
+}
+
+/* símbolo liso que substitui as células no fim da abertura */
+.simbolo-liso { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; pointer-events: none; object-fit: fill; filter: drop-shadow(0 0 30px rgba(245, 132, 52, 0.35)); }
+.sem-3d .simbolo-liso { display: none; }
+
+@media (max-width: 759px) {
+  .caso-video-vazio { aspect-ratio: 4 / 5; }
+  .caso-video-vazio .video-play { top: 36%; }
 }

@@ -85,10 +85,11 @@
     ioContar.observe(el);
   });
 
-  // ---------- frases do dono: a que passa pelo meio da tela acende ----------
+  // ---------- listas em que o item no meio da tela acende (com data-lido, o que já passou fica aceso) ----------
   $$('[data-foco]').forEach((lista) => {
     if (reduzido) return;
-    const itens = $$('.frase', lista);
+    const itens = $$('.frase, .manifesto-linha', lista);
+    const marcaLidos = lista.hasAttribute('data-lido');
     let visivel = false, atual = null;
     const atualizar = () => {
       const meio = innerHeight * 0.5;
@@ -100,6 +101,7 @@
       }
       if (dist > innerHeight * 0.38) melhor = null;
       if (melhor !== atual) { atual?.classList.remove('foco'); atual = melhor; atual?.classList.add('foco'); }
+      if (marcaLidos) itens.forEach((it) => { const r = it.getBoundingClientRect(); it.classList.toggle('lida', r.top + r.height / 2 < meio); });
     };
     new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) atualizar(); }).observe(lista);
     addEventListener('scroll', () => { if (visivel) atualizar(); }, { passive: true });
@@ -115,6 +117,9 @@
     const palco = dial.closest('.frentes-palco') || dial;
     const rotulos = $$('[role="tab"]', dial);
     const arcos = $$('.arco', dial);
+    // ângulos vêm do SVG (as frentes do mesmo bloco ficam mais juntas)
+    const centros = arcos.map((a) => parseFloat(a.dataset.centro));
+    rotulos.forEach((b, i) => b.style.setProperty('--a', `${centros[i]}deg`));
     const fichas = rotulos.map((b) => document.getElementById(b.getAttribute('aria-controls')));
     const nEl = $('.dial-n', dial), verboEl = $('.dial-verbo', dial);
     const play = $('.dial-play', dial), playTexto = $('.dial-play-texto', dial), tempo = $('.dial-tempo i', dial);
@@ -122,7 +127,7 @@
     let atual = -1, giro = 0, automatico = !reduzido, emVista = false;
     const girarPara = (i) => {
       const virado = deLado.matches ? 0 : 90; // 0° = 3h (ficha ao lado), 90° = 6h (ficha embaixo)
-      const alvo = virado - (-90 + i * 72); // ângulo do arco i no SVG: -90° + 72°·i
+      const alvo = virado - centros[i];
       giro += (((alvo - giro) % 360) + 540) % 360 - 180;
       roda.style.setProperty('--giro', `${giro}deg`);
     };
@@ -213,8 +218,13 @@
         e.style.setProperty('--o', (1 - d * 0.6).toFixed(3));
         e.classList.toggle('aceso', Math.abs(i - c) < 0.5);
       });
-      const ia = Math.round(c); // estação 0 é a abertura; as frentes são 1 a 5
-      nos.forEach((no, k) => { no.classList.toggle('atual', k + 1 === ia); no.classList.toggle('aceso', k + 1 < ia); });
+      const ia = Math.round(c);
+      const frenteAtual = estacoes[ia]?.dataset.frente || (ia > 0 ? '99' : '');
+      nos.forEach((no) => {
+        const f = no.dataset.frente;
+        no.classList.toggle('atual', f === frenteAtual);
+        no.classList.toggle('aceso', Boolean(frenteAtual) && f < frenteAtual);
+      });
       pratica.classList.toggle('no-fim', p > 0.96);
     };
     const medir = () => {
