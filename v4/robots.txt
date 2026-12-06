@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+Sitemap: https://powermetrics.com.br/sitemap.xml
