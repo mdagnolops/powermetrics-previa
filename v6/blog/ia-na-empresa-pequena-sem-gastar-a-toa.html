@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Open+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="../styles.css?v=21">
+  <link rel="stylesheet" href="../styles.css?v=21.1">
   <script>
     (function () {
       var raiz = document.documentElement;
@@ -23,23 +23,41 @@
       setTimeout(function () { if (!window.__siteOk) raiz.classList.add('revelar-tudo'); }, 3500);
     })();
   </script>
-  <script src="../js/site.js?v=21" defer></script>
-  <!-- Meta Pixel Code (pixel da PowerMetrics, código passado pelo Mauricio em 07/12/2026). O "if" em volta é nosso:
-       não dispara no servidor local nem em navegador automatizado (os testes), pra visita de teste não entrar nos
-       números das campanhas. O <noscript> fica no começo do <body>, em partes/topo.html. -->
+  <script src="../js/site.js?v=21.1" defer></script>
+  <!-- Meta Pixel Code (pixel da PowerMetrics, código passado pelo Mauricio em 07/12/2026). Só carrega depois do "Aceitar"
+       no aviso de cookies (LGPD: cookie de anúncio precisa de consentimento). pmCookies guarda a escolha no navegador por
+       6 meses; o aviso, a troca de escolha e o evento "Contact" dos links de WhatsApp ficam em js/site.js.
+       Sem JavaScript não há pixel (o <noscript> da Meta saiu: ele disparava sem perguntar).
+       O "if" do pmPixel é nosso: não dispara no servidor local nem em navegador automatizado (os testes). -->
   <script>
-  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !navigator.webdriver) {
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '2129208747987661');
-  fbq('track', 'PageView');
-  }
+  window.pmCookies = {
+    chave: 'pm-cookies', versao: 1, validade: 15552e6, // 180 dias. Mudou o que o site coleta? Sobe a versão e o aviso volta.
+    atual: null, // se o navegador não deixar gravar, a escolha vale até sair da página
+    ler: function () {
+      var c = this.atual;
+      try { c = JSON.parse(localStorage.getItem(this.chave) || 'null') || c; } catch (e) {}
+      return c && c.versao === this.versao && Date.now() - c.em < this.validade ? c : null;
+    },
+    gravar: function (escolha) {
+      this.atual = { escolha: escolha, em: Date.now(), versao: this.versao };
+      try { localStorage.setItem(this.chave, JSON.stringify(this.atual)); } catch (e) {}
+      return this.atual;
+    }
+  };
+  window.pmPixel = function () {
+    if (window.fbq || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || navigator.webdriver) return;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2129208747987661');
+    fbq('track', 'PageView');
+  };
+  if ((pmCookies.ler() || {}).escolha === 'aceitou') pmPixel();
   </script>
   <!-- End Meta Pixel Code -->
 
@@ -56,13 +74,18 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://powermetrics.com.br/#empresa","name":"Grupo PowerMetrics","alternateName":"PowerMetrics","slogan":"Um dos maiores ecossistemas de crescimento empresarial do norte gaúcho","url":"https://powermetrics.com.br/","logo":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","image":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","description":"Consultoria empresarial, Power BI, aplicativos, inteligência artificial e marketing (PMAS) num time só, com base em Marau (RS).","foundingDate":"2023","email":"consultoria@powermetrics.com.br","telephone":"+55 54 99214-2970","address":{"@type":"PostalAddress","streetAddress":"Rua Padres Capuchinhos, 785","addressLocality":"Marau","addressRegion":"RS","postalCode":"99150-000","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:00","closes":"17:18"}],"areaServed":[{"@type":"State","name":"Rio Grande do Sul"},{"@type":"State","name":"Santa Catarina"},{"@type":"Country","name":"Brasil"}],"sameAs":["https://www.instagram.com/powermetrics_id/","https://www.facebook.com/powermetrics","https://www.linkedin.com/company/powermetricsconsultoria/"],"knowsAbout":["Consultoria empresarial","Power BI","Business Intelligence","Aplicativos sob medida","Integração de sistemas","Inteligência artificial","Automação de processos","Marketing","Tráfego pago"]},{"@context":"https://schema.org","@type":"Article","headline":"Como começar com IA na empresa pequena sem gastar à toa","description":"Onde a IA já ajuda uma empresa pequena ou média hoje e como escolher a primeira tarefa pra ela, sem pagar por ferramenta que fica parada.","datePublished":"2026-10-08","inLanguage":"pt-BR","author":{"@type":"Person","name":"Guilherme C. Pilatti","jobTitle":"Sócio desenvolvedor"},"publisher":{"@id":"https://powermetrics.com.br/#empresa"},"mainEntityOfPage":"https://powermetrics.com.br/blog/ia-na-empresa-pequena-sem-gastar-a-toa.html","about":"Inteligência Artificial"}]</script>
 </head>
 <body class="pagina-interna pagina-artigo">
-  <!-- Meta Pixel Code: a parte de quem navega sem JavaScript (o script está em partes/cabeca.html). Fica no <body>:
-       no <head>, um <img> dentro do <noscript> fecha o cabeçalho antes da hora pra quem lê a página sem JavaScript. -->
-  <noscript><img height="1" width="1" style="display:none" alt=""
-  src="https://www.facebook.com/tr?id=2129208747987661&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
   <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
+  <!-- aviso de cookies: aparece até a pessoa escolher (js/site.js). O pixel da Meta só carrega com o "Aceitar"; os dois
+       botões têm o mesmo peso, pra recusar ser tão fácil quanto aceitar. Não é janela modal: o site segue usável. -->
+  <section class="aviso-cookies" aria-labelledby="aviso-cookies-titulo" tabindex="-1" hidden data-cookies>
+    <p class="aviso-cookies-titulo" id="aviso-cookies-titulo">Cookies de anúncio só com o seu ok</p>
+    <p class="aviso-cookies-texto">Se você aceitar, a gente usa o pixel da Meta (Facebook e Instagram) pra medir as campanhas e mostrar nossos anúncios pra quem já passou por aqui. Se recusar, o site funciona igual. <a href="../politica-de-privacidade.html">Política de privacidade</a></p>
+    <p class="aviso-cookies-estado" data-cookies-estado hidden></p>
+    <div class="aviso-cookies-acoes">
+      <button class="btn btn-vidro btn-pequeno" type="button" data-cookies-escolha="recusou">Recusar</button>
+      <button class="btn btn-vidro btn-pequeno" type="button" data-cookies-escolha="aceitou">Aceitar</button>
+    </div>
+  </section>
   <header class="topo">
     <a class="marca" href="../" aria-label="Grupo PowerMetrics, início">
       <img src="../assets/grupo-powermetrics.svg" alt="Grupo PowerMetrics" width="344" height="138">
@@ -88,7 +111,7 @@
 
     <div class="topo-acoes">
       <a class="btn btn-fantasma btn-pequeno topo-entrar" href="https://powermetrics-dash-6496.web.app/">Entrar</a>
-      <a class="btn btn-brasa btn-pequeno topo-cta" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente</a>
+      <a target="_blank" rel="noopener" class="btn btn-brasa btn-pequeno topo-cta" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente</a>
       <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-celular" aria-label="Abrir menu" data-menu>
         <i></i><i></i>
       </button>
@@ -109,7 +132,7 @@
       <a href="../blog.html">Conteúdo</a>
       <a href="https://powermetrics-dash-6496.web.app/">Entrar no portal do cliente</a>
     </nav>
-    <a class="btn btn-brasa btn-grande" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
+    <a target="_blank" rel="noopener" class="btn btn-brasa btn-grande" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
   </div>
 
 
@@ -153,8 +176,8 @@
         <p class="artigo-cta-titulo">Quer ver isso na sua empresa?</p>
         <p>Conta pra gente como está hoje. A gente mostra por onde começar.</p>
         <div class="acoes">
-          <a class="btn btn-brasa" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
-          <a class="btn btn-vidro" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">Chamar no WhatsApp</a>
+          <a target="_blank" rel="noopener" class="btn btn-brasa" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
+          <a target="_blank" rel="noopener" class="btn btn-vidro" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">Chamar no WhatsApp</a>
         </div>
       </aside>
     </article>
@@ -195,7 +218,7 @@
       </nav>
       <div class="rodape-col">
         <p class="olho">Contato</p>
-        <a href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">WhatsApp (54) 9 9214-2970</a>
+        <a target="_blank" rel="noopener" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">WhatsApp (54) 9 9214-2970</a>
         <a href="mailto:consultoria@powermetrics.com.br">consultoria@powermetrics.com.br</a>
         <a href="https://maps.google.com/?q=Rua+Padres+Capuchinhos,+785,+Marau,+RS">Rua Padres Capuchinhos, 785<br>Cidade Alta · Marau (RS)</a>
         <span>Seg. a sex., 7h às 12h e 13h às 17h18</span>
@@ -204,12 +227,17 @@
     </div>
     <div class="conteiner rodape-base">
       <span>© 2026 Grupo PowerMetrics</span>
+      <!-- privacidade em todas as páginas: a política e o botão que reabre o aviso de cookies (js/site.js) -->
+      <span class="rodape-legal">
+        <a href="../politica-de-privacidade.html" data-pagina="privacidade">Política de privacidade</a>
+        <button type="button" data-cookies-abrir>Preferências de cookies</button>
+      </span>
       <span>Prévia do site novo, em construção</span>
     </div>
   </footer>
 
   <!-- conversa no WhatsApp, flutuando no canto: some quando ia cobrir alguma coisa (js/site.js) -->
-  <a class="whats-flutua" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa." aria-label="Falar com a gente no WhatsApp" data-whats-flutua>
+  <a target="_blank" rel="noopener" class="whats-flutua" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa." aria-label="Falar com a gente no WhatsApp" data-whats-flutua>
     <svg class="whats-icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <path d="M5.04 16.48 3.6 20.4l4.81-1.1A8.5 8.5 0 1 0 5.04 16.48Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
       <path transform="translate(12 11.6) scale(.8) rotate(225) translate(-12 -11.8)" fill="currentColor" d="M6.2 11.2Q12 4.4 17.8 11.2l1.1 2.4q.3 1-.7 1.3l-2.6.7q-.8.2-1-.6l-.3-1.8Q12 10.4 9.7 13.2l-.3 1.8q-.2.8-1 .6l-2.6-.7q-1-.3-.7-1.3Z"/>

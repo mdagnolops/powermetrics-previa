@@ -94,9 +94,10 @@
         for (const e of entradas) e.isIntersecting ? cobertos.add(e.target) : cobertos.delete(e.target);
         decidir();
       }, { rootMargin: `${px(y0)} ${px(W - x1)} ${px(H - y1)} ${px(x0)}` });
-      // a abertura da home é desenhada com o canto livre pro botão; topo e menu ficam por cima de tudo
+      // a abertura da home é desenhada com o canto livre pro botão; topo e menu ficam por cima de tudo; o aviso de
+      // cookies tem regra própria (no celular, o botão sai enquanto ele está aberto)
       for (const el of $$(estreita ? SEMPRE : `${SEMPRE}, ${TEXTO}`)) {
-        if (!whats.contains(el) && !el.closest('.abertura, .topo, .menu-celular, .pular-conteudo')) io.observe(el);
+        if (!whats.contains(el) && !el.closest('.abertura, .topo, .menu-celular, .pular-conteudo, .aviso-cookies')) io.observe(el);
       }
     };
     let tMontar = 0;
@@ -106,6 +107,100 @@
     document.fonts?.ready.then(remontar);
     montar();
   }
+
+  // ---------- aviso de cookies (LGPD): o pixel da Meta só carrega com o "Aceitar" ----------
+  // A escolha fica no navegador por 6 meses (window.pmCookies, em partes/cabeca.html). Na home, o aviso chega junto com
+  // a frase do hero (ou na primeira rolagem), pra não cortar a abertura. "Preferências de cookies", no rodapé, reabre o
+  // aviso; recusar depois de aceitar desliga o pixel na hora e apaga os cookies da Meta.
+  const aviso = $('[data-cookies]');
+  if (aviso && window.pmCookies) {
+    const cookies = window.pmCookies;
+    let quemAbriu = null, tFechar = 0;
+    const descrever = (c) => c
+      ? `Agora: cookies de anúncio ${c.escolha === 'aceitou' ? 'aceitos' : 'recusados'} em ${new Date(c.em).toLocaleDateString('pt-BR')}.`
+      : 'Você ainda não respondeu ao aviso de cookies.';
+    const mostrarEstado = () => {
+      const c = cookies.ler();
+      $$('[data-cookies-estado]').forEach((el) => {
+        el.textContent = descrever(c);
+        if (aviso.contains(el)) el.hidden = !c; // no aviso, só quando ele foi reaberto
+      });
+    };
+    const apagarCookiesMeta = () => { // a Meta grava no domínio principal: tenta em cada nível do endereço
+      const partes = location.hostname.split('.');
+      for (const nome of ['_fbp', '_fbc']) {
+        document.cookie = `${nome}=; Max-Age=0; path=/`;
+        for (let i = 0; i < partes.length - 1; i++) document.cookie = `${nome}=; Max-Age=0; path=/; domain=.${partes.slice(i).join('.')}`;
+      }
+    };
+    const abrir = (pelaPessoa) => {
+      clearTimeout(tFechar);
+      mostrarEstado();
+      aviso.hidden = false;
+      raiz.classList.add('cookies-aberto');
+      requestAnimationFrame(() => requestAnimationFrame(() => aviso.classList.add('aberto')));
+      if (pelaPessoa) { quemAbriu = document.activeElement; aviso.focus({ preventScroll: true }); }
+    };
+    const fechar = () => {
+      aviso.classList.remove('aberto');
+      raiz.classList.remove('cookies-aberto');
+      tFechar = setTimeout(() => { aviso.hidden = true; }, reduzido ? 0 : 360);
+      if (quemAbriu && aviso.contains(document.activeElement)) quemAbriu.focus({ preventScroll: true });
+      quemAbriu = null;
+    };
+    aviso.addEventListener('click', (e) => {
+      const botao = e.target.closest('[data-cookies-escolha]');
+      if (!botao) return;
+      const escolha = botao.dataset.cookiesEscolha;
+      cookies.gravar(escolha);
+      if (escolha === 'aceitou') {
+        if (typeof window.fbq === 'function') window.fbq('consent', 'grant');
+        else window.pmPixel?.();
+      } else {
+        if (typeof window.fbq === 'function') window.fbq('consent', 'revoke');
+        apagarCookiesMeta();
+      }
+      mostrarEstado();
+      fechar();
+    });
+    // reaberto (já existe escolha), o Esc fecha sem mudar nada
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && !aviso.hidden && cookies.ler()) fechar(); });
+    $$('[data-cookies-abrir]').forEach((b) => b.addEventListener('click', () => abrir(true)));
+    mostrarEstado();
+
+    if (!cookies.ler() && !new URLSearchParams(location.search).has('revisar')) {
+      const naHome = document.body.classList.contains('pagina-inicio');
+      const pronto = () => !naHome || reduzido || ['hero-on', 'passou', 'sem-3d'].some((c) => raiz.classList.contains(c));
+      if (pronto()) abrir(false);
+      else {
+        let tReserva = 0;
+        const vigia = new MutationObserver(() => {
+          if (!pronto()) return;
+          vigia.disconnect(); clearTimeout(tReserva); abrir(false);
+        });
+        vigia.observe(raiz, { attributes: true, attributeFilter: ['class'] });
+        tReserva = setTimeout(() => { vigia.disconnect(); if (aviso.hidden && !cookies.ler()) abrir(false); }, 14000);
+      }
+    }
+  }
+
+  // ---------- conversa no WhatsApp vira o evento "Contact" do pixel (que só existe com os cookies aceitos) ----------
+  // Os links de WhatsApp abrem em outra aba (montar.py): a página continua aberta e o evento termina de sair.
+  const ORIGENS = [['[data-whats-flutua]', 'botão flutuante'], ['.topo', 'topo'], ['.menu-celular', 'menu do celular'],
+    ['.rodape', 'rodapé'], ['[data-frentes]', 'frentes'], ['.perguntas', 'perguntas'], ['.cta-final', 'chamada final'],
+    ['.artigo-cta', 'fim do artigo']];
+  let ultimoContato = -1e9;
+  const contato = (e) => {
+    if (e.type === 'auxclick' && e.button !== 1) return; // botão do meio abre em outra aba: também conta
+    const a = e.target.closest?.('a[href*="wa.me/"], a[href*="api.whatsapp.com/"]');
+    if (!a || typeof window.fbq !== 'function' || performance.now() - ultimoContato < 1500) return;
+    ultimoContato = performance.now();
+    const onde = ORIGENS.find(([s]) => a.closest(s))?.[1] || 'página';
+    const texto = a.textContent.replace(/\s+/g, ' ').replace(/[→]/g, '').trim();
+    window.fbq('track', 'Contact', { content_name: `${onde}: ${texto}`.slice(0, 80), content_category: 'WhatsApp' });
+  };
+  document.addEventListener('click', contato);
+  document.addEventListener('auxclick', contato);
 
   // ---------- entrada ao rolar (Kinetics · Stagger Entrance) ----------
   $$('[data-revelar-grupo]').forEach((grupo) => {
