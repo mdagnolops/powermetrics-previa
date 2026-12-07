@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Open+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=21.1">
+  <link rel="stylesheet" href="styles.css?v=21.2">
   <script>
     (function () {
       var raiz = document.documentElement;
@@ -23,7 +23,7 @@
       setTimeout(function () { if (!window.__siteOk) raiz.classList.add('revelar-tudo'); }, 3500);
     })();
   </script>
-  <script src="js/site.js?v=21.1" defer></script>
+  <script src="js/site.js?v=21.2" defer></script>
   <!-- Meta Pixel Code (pixel da PowerMetrics, código passado pelo Mauricio em 07/12/2026). Só carrega depois do "Aceitar"
        no aviso de cookies (LGPD: cookie de anúncio precisa de consentimento). pmCookies guarda a escolha no navegador por
        6 meses; o aviso, a troca de escolha e o evento "Contact" dos links de WhatsApp ficam em js/site.js.
@@ -120,11 +120,14 @@
       <a href="./#frente-05"><b>05</b>Marketing</a>
       <p class="olho">Empresa</p>
       <a href="./#casos">Clientes</a>
-      <a href="quem-somos.html">Quem somos</a>
-      <a href="blog.html">Conteúdo</a>
+      <a href="quem-somos.html" data-pagina="quem-somos">Quem somos</a>
+      <a href="blog.html" data-pagina="blog" aria-current="page">Conteúdo</a>
       <a href="https://powermetrics-dash-6496.web.app/">Entrar no portal do cliente</a>
     </nav>
-    <a target="_blank" rel="noopener" class="btn btn-brasa btn-grande" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
+    <!-- o botão fica preso embaixo: em tela baixa a lista rola por trás e ele continua à mão -->
+    <div class="menu-fim">
+      <a target="_blank" rel="noopener" class="btn btn-brasa btn-grande" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
+    </div>
   </div>
 
 
@@ -140,7 +143,7 @@
     <section class="secao blog-lista" aria-label="Artigos">
       <div class="conteiner">
         <a class="destaque-blog" href="blog/seis-numeros-pra-olhar-toda-segunda.html" data-frente="02" data-revelar><div class="destaque-capa"><img class="capa-foto" src="assets/fotos/artigos/seis-numeros-pra-olhar-toda-segunda-p.webp" srcset="assets/fotos/artigos/seis-numeros-pra-olhar-toda-segunda-p.webp 800w, assets/fotos/artigos/seis-numeros-pra-olhar-toda-segunda.webp 1600w" sizes="(max-width: 1352px) 100vw, 1240px" width="1600" height="1067" alt="" style="--foco: 56% 8%" loading="eager" fetchpriority="high" decoding="async"></div><div class="destaque-texto"><span class="tag-frente"><b>02</b>Power BI</span><h2>Seis números pra olhar toda segunda-feira</h2><p>O faturamento o dono sabe de cabeça, o que sobrou nem sempre. Os poucos números que valem uma olhada toda semana, no celular, sem esperar o fechamento do contador.</p><span class="cartao-meta">4 min de leitura <i aria-hidden="true">→</i></span></div></a>
-        <div class="grade-blog grade-3" data-revelar-grupo><a class="cartao-blog" href="blog/quem-decide-o-que.html" data-frente="01" data-revelar><div class="cartao-capa"><img class="capa-foto" src="assets/fotos/artigos/quem-decide-o-que-p.webp" srcset="assets/fotos/artigos/quem-decide-o-que-p.webp 800w, assets/fotos/artigos/quem-decide-o-que.webp 1600w" sizes="(max-width: 759px) 84vw, (max-width: 1023px) 44vw, 400px" width="1600" height="844" alt="" style="--foco: 42% 42%" loading="lazy" decoding="async"></div><span class="tag-frente"><b>01</b>Consultoria</span><h3>Quem decide o quê: como passar o dia a dia pra equipe</h3><p>Quando cada decisão espera pelo dono, a empresa anda no ritmo dele. Um jeito prático de passar o dia a dia pra equipe, começando pelo setor que mais custa.</p><span class="cartao-meta">4 min de leitura <i aria-hidden="true">→</i></span></a><a class="cartao-blog" href="blog/ia-na-empresa-pequena-sem-gastar-a-toa.html" data-frente="04" data-revelar><div class="cartao-capa"><img class="capa-foto" src="assets/fotos/artigos/ia-na-empresa-pequena-sem-gastar-a-toa-p.webp" srcset="assets/fotos/artigos/ia-na-empresa-pequena-sem-gastar-a-toa-p.webp 800w, assets/fotos/artigos/ia-na-empresa-pequena-sem-gastar-a-toa.webp 1600w" sizes="(max-width: 759px) 84vw, (max-width: 1023px) 44vw, 400px" width="1600" height="1067" alt="" style="--foco: 38% 30%" loading="lazy" decoding="async"></div><span class="tag-frente"><b>04</b>Inteligência Artificial</span><h3>Como começar com IA na empresa pequena sem gastar à toa</h3><p>Onde a IA já ajuda uma empresa pequena ou média hoje e como escolher a primeira tarefa pra ela, sem pagar por ferramenta que fica parada.</p><span class="cartao-meta">4 min de leitura <i aria-hidden="true">→</i></span></a><a class="cartao-blog" href="blog/marketing-que-uma-pessoa-da-casa-consegue-tocar.html" data-frente="05" data-revelar><div class="cartao-capa"><img class="capa-foto" src="assets/fotos/artigos/marketing-que-uma-pessoa-da-casa-consegue-tocar-p.webp" srcset="assets/fotos/artigos/marketing-que-uma-pessoa-da-casa-consegue-tocar-p.webp 800w, assets/fotos/artigos/marketing-que-uma-pessoa-da-casa-consegue-tocar.webp 1600w" sizes="(max-width: 759px) 84vw, (max-width: 1023px) 44vw, 400px" width="1600" height="1067" alt="" style="--foco: 62% 24%" loading="lazy" decoding="async"></div><span class="tag-frente"><b>05</b>Marketing</span><h3>Como montar um marketing que uma pessoa da casa consegue tocar</h3><p>Postar todo dia não traz cliente se falta estrutura. O que precisa estar montado pra uma pessoa da equipe tocar o marketing, e como passar o bastão pra ela.</p><span class="cartao-meta">4 min de leitura <i aria-hidden="true">→</i></span></a></div>
+        <div class="grade-blog" data-revelar-grupo><a class="cartao-blog" href="blog/quem-decide-o-que.html" data-frente="01" data-revelar><div class="cartao-capa"><img class="capa-foto" src="assets/fotos/artigos/quem-decide-o-que-p.webp" srcset="assets/fotos/artigos/quem-decide-o-que-p.webp 800w, assets/fotos/artigos/quem-decide-o-que.webp 1600w" sizes="(max-width: 759px) 84vw, (max-width: 1023px) 44vw, 400px" width="1600" height="844" alt="" style="--foco: 42% 42%" loading="lazy" decoding="async"></div><span class="tag-frente"><b>01</b>Consultoria</span><h3>Quem decide o quê: como passar o dia a dia pra equipe</h3><p>Quando cada decisão espera pelo dono, a empresa anda no ritmo dele. Um jeito prático de passar o dia a dia pra equipe, começando pelo setor que mais custa.</p><span class="cartao-meta">4 min de leitura <i aria-hidden="true">→</i></span></a><a class="cartao-blog" href="blog/ia-na-empresa-pequena-sem-gastar-a-toa.html" data-frente="04" data-revelar><div class="cartao-capa"><img class="capa-foto" src="assets/fotos/artigos/ia-na-empresa-pequena-sem-gastar-a-toa-p.webp" srcset="assets/fotos/artigos/ia-na-empresa-pequena-sem-gastar-a-toa-p.webp 800w, assets/fotos/artigos/ia-na-empresa-pequena-sem-gastar-a-toa.webp 1600w" sizes="(max-width: 759px) 84vw, (max-width: 1023px) 44vw, 400px" width="1600" height="1067" alt="" style="--foco: 38% 30%" loading="lazy" decoding="async"></div><span class="tag-frente"><b>04</b>Inteligência Artificial</span><h3>Como começar com IA na empresa pequena sem gastar à toa</h3><p>Onde a IA já ajuda uma empresa pequena ou média hoje e como escolher a primeira tarefa pra ela, sem pagar por ferramenta que fica parada.</p><span class="cartao-meta">4 min de leitura <i aria-hidden="true">→</i></span></a><a class="cartao-blog" href="blog/marketing-que-uma-pessoa-da-casa-consegue-tocar.html" data-frente="05" data-revelar><div class="cartao-capa"><img class="capa-foto" src="assets/fotos/artigos/marketing-que-uma-pessoa-da-casa-consegue-tocar-p.webp" srcset="assets/fotos/artigos/marketing-que-uma-pessoa-da-casa-consegue-tocar-p.webp 800w, assets/fotos/artigos/marketing-que-uma-pessoa-da-casa-consegue-tocar.webp 1600w" sizes="(max-width: 759px) 84vw, (max-width: 1023px) 44vw, 400px" width="1600" height="1067" alt="" style="--foco: 62% 24%" loading="lazy" decoding="async"></div><span class="tag-frente"><b>05</b>Marketing</span><h3>Como montar um marketing que uma pessoa da casa consegue tocar</h3><p>Postar todo dia não traz cliente se falta estrutura. O que precisa estar montado pra uma pessoa da equipe tocar o marketing, e como passar o bastão pra ela.</p><span class="cartao-meta">4 min de leitura <i aria-hidden="true">→</i></span></a></div>
       </div>
     </section>
 
@@ -180,10 +183,10 @@
         <a href="blog.html">Conteúdo</a>
         <a href="https://powermetrics-dash-6496.web.app/">Portal do cliente</a>
       </nav>
-      <div class="rodape-col">
+      <div class="rodape-col rodape-contato">
         <p class="olho">Contato</p>
-        <a target="_blank" rel="noopener" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">WhatsApp (54) 9 9214-2970</a>
-        <a href="mailto:consultoria@powermetrics.com.br">consultoria@powermetrics.com.br</a>
+        <a target="_blank" rel="noopener" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">WhatsApp <span class="sem-quebra">(54) 9 9214-2970</span></a>
+        <a href="mailto:consultoria@powermetrics.com.br">consultoria@<wbr>powermetrics.com.br</a>
         <a href="https://maps.google.com/?q=Rua+Padres+Capuchinhos,+785,+Marau,+RS">Rua Padres Capuchinhos, 785<br>Cidade Alta · Marau (RS)</a>
         <span>Seg. a sex., 7h às 12h e 13h às 17h18</span>
         <span class="rodape-redes"><a href="https://www.instagram.com/powermetrics_id/">Instagram</a> · <a href="https://www.facebook.com/powermetrics">Facebook</a> · <a href="https://www.linkedin.com/company/powermetricsconsultoria/">LinkedIn</a></span>

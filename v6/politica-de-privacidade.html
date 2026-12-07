@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Open+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=21.1">
+  <link rel="stylesheet" href="styles.css?v=21.2">
   <script>
     (function () {
       var raiz = document.documentElement;
@@ -23,7 +23,7 @@
       setTimeout(function () { if (!window.__siteOk) raiz.classList.add('revelar-tudo'); }, 3500);
     })();
   </script>
-  <script src="js/site.js?v=21.1" defer></script>
+  <script src="js/site.js?v=21.2" defer></script>
   <!-- Meta Pixel Code (pixel da PowerMetrics, código passado pelo Mauricio em 07/12/2026). Só carrega depois do "Aceitar"
        no aviso de cookies (LGPD: cookie de anúncio precisa de consentimento). pmCookies guarda a escolha no navegador por
        6 meses; o aviso, a troca de escolha e o evento "Contact" dos links de WhatsApp ficam em js/site.js.
@@ -123,11 +123,14 @@
       <a href="./#frente-05"><b>05</b>Marketing</a>
       <p class="olho">Empresa</p>
       <a href="./#casos">Clientes</a>
-      <a href="quem-somos.html">Quem somos</a>
-      <a href="blog.html">Conteúdo</a>
+      <a href="quem-somos.html" data-pagina="quem-somos">Quem somos</a>
+      <a href="blog.html" data-pagina="blog">Conteúdo</a>
       <a href="https://powermetrics-dash-6496.web.app/">Entrar no portal do cliente</a>
     </nav>
-    <a target="_blank" rel="noopener" class="btn btn-brasa btn-grande" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
+    <!-- o botão fica preso embaixo: em tela baixa a lista rola por trás e ele continua à mão -->
+    <div class="menu-fim">
+      <a target="_blank" rel="noopener" class="btn btn-brasa btn-grande" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20conversar%20com%20a%20PowerMetrics%20sobre%20a%20minha%20empresa.">Falar com a gente <svg class="seta-px" viewBox="0 0 9 15" aria-hidden="true"><rect x="0" y="0" width="2.7" height="2.7"/><rect x="3" y="3" width="2.7" height="2.7"/><rect x="6" y="6" width="2.7" height="2.7"/><rect x="3" y="9" width="2.7" height="2.7"/><rect x="0" y="12" width="2.7" height="2.7"/></svg></a>
+    </div>
   </div>
 
 
@@ -151,7 +154,7 @@
             <li>Cookies de anúncio (o pixel da Meta) só entram se você clicar em Aceitar no aviso. Dá pra mudar de ideia quando quiser.</li>
             <li>Quando você chama no WhatsApp, manda e-mail ou liga, a gente usa o que você mandou pra responder e atender você.</li>
             <li>A gente não vende dados pessoais.</li>
-            <li>Pra pedir acesso, correção ou exclusão dos seus dados, é só escrever pra <a href="mailto:consultoria@powermetrics.com.br">consultoria@powermetrics.com.br</a>.</li>
+            <li>Pra pedir acesso, correção ou exclusão dos seus dados, é só escrever pra <a href="mailto:consultoria@powermetrics.com.br">consultoria@<wbr>powermetrics.com.br</a>.</li>
           </ul>
         </section>
 
@@ -161,7 +164,7 @@
           <dt>Empresa</dt><dd>Grupo PowerMetrics</dd>
           <dt>Razão social e CNPJ</dt><dd><span class="selo">A confirmar</span></dd>
           <dt>Endereço</dt><dd>Rua Padres Capuchinhos, 785, Cidade Alta, Marau (RS), CEP 99150-000</dd>
-          <dt>Canal de privacidade</dt><dd><a href="mailto:consultoria@powermetrics.com.br">consultoria@powermetrics.com.br</a></dd>
+          <dt>Canal de privacidade</dt><dd><a href="mailto:consultoria@powermetrics.com.br">consultoria@<wbr>powermetrics.com.br</a></dd>
           <dt>Encarregado (DPO)</dt><dd><span class="selo">A confirmar</span></dd>
         </dl>
         <p>Esta política vale pra este site (powermetrics.com.br). Ela não cobre o portal do cliente nem os serviços contratados.</p>
@@ -266,7 +269,7 @@
           <li>revogação do consentimento.</li>
         </ul>
         <p>Você também pode se opor a um tratamento feito sem consentimento, se ele descumprir a lei.</p>
-        <p>Pra pedir, escreva pra <a href="mailto:consultoria@powermetrics.com.br">consultoria@powermetrics.com.br</a>. A gente pode pedir uma confirmação de que você é você antes de responder. A resposta completa sobre os seus dados sai em até 15 dias, como manda a lei (art. 19).</p>
+        <p>Pra pedir, escreva pra <a href="mailto:consultoria@powermetrics.com.br">consultoria@<wbr>powermetrics.com.br</a>. A gente pode pedir uma confirmação de que você é você antes de responder. A resposta completa sobre os seus dados sai em até 15 dias, como manda a lei (art. 19).</p>
         <p>Se achar que a gente não resolveu, você pode reclamar na <a href="https://www.gov.br/anpd/pt-br">Autoridade Nacional de Proteção de Dados (ANPD)</a>.</p>
 
         <h2 id="seguranca">Segurança</h2>
@@ -302,10 +305,10 @@
         <a href="blog.html">Conteúdo</a>
         <a href="https://powermetrics-dash-6496.web.app/">Portal do cliente</a>
       </nav>
-      <div class="rodape-col">
+      <div class="rodape-col rodape-contato">
         <p class="olho">Contato</p>
-        <a target="_blank" rel="noopener" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">WhatsApp (54) 9 9214-2970</a>
-        <a href="mailto:consultoria@powermetrics.com.br">consultoria@powermetrics.com.br</a>
+        <a target="_blank" rel="noopener" href="https://wa.me/5554992142970?text=Ol%C3%A1%21%20Quero%20saber%20mais%20sobre%20a%20PowerMetrics.">WhatsApp <span class="sem-quebra">(54) 9 9214-2970</span></a>
+        <a href="mailto:consultoria@powermetrics.com.br">consultoria@<wbr>powermetrics.com.br</a>
         <a href="https://maps.google.com/?q=Rua+Padres+Capuchinhos,+785,+Marau,+RS">Rua Padres Capuchinhos, 785<br>Cidade Alta · Marau (RS)</a>
         <span>Seg. a sex., 7h às 12h e 13h às 17h18</span>
         <span class="rodape-redes"><a href="https://www.instagram.com/powermetrics_id/">Instagram</a> · <a href="https://www.facebook.com/powermetrics">Facebook</a> · <a href="https://www.linkedin.com/company/powermetricsconsultoria/">LinkedIn</a></span>

@@ -49,6 +49,8 @@
     const abrirMenu = (sim) => {
       menu.hidden = !sim;
       raiz.classList.toggle('menu-aberto', sim);
+      // com o menu aberto, o que fica por trás sai do caminho do teclado e do leitor de tela
+      $$('main, .rodape, .whats-flutua, .aviso-cookies, .pular-conteudo').forEach((el) => { el.inert = sim; });
       menuBotao.setAttribute('aria-expanded', String(sim));
       menuBotao.setAttribute('aria-label', sim ? 'Fechar menu' : 'Abrir menu');
     };
@@ -67,7 +69,7 @@
   if (whats) {
     const rotulo = $('.whats-rotulo', whats);
     const SEMPRE = 'a, button, [role="tab"], input, select, textarea, label, img, video, iframe, canvas, svg, h1, h2, h3, h4, [data-protege]';
-    const TEXTO = 'p, li, dt, dd, blockquote, figcaption, small, time, .selo';
+    const TEXTO = 'p, li, dt, dd, blockquote, figcaption, small, time, .selo, .rodape-base > span, .rodape-contato > span';
     const cobertos = new Set();
     let io = null, volta = 0, chave = '';
     const decidir = () => {
