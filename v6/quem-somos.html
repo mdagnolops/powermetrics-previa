@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Open+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="styles.css?v=21.2">
+  <link rel="stylesheet" href="styles.css?v=21.3">
   <script>
     (function () {
       var raiz = document.documentElement;
@@ -23,7 +23,7 @@
       setTimeout(function () { if (!window.__siteOk) raiz.classList.add('revelar-tudo'); }, 3500);
     })();
   </script>
-  <script src="js/site.js?v=21.2" defer></script>
+  <script src="js/site.js?v=21.3" defer></script>
   <!-- Meta Pixel Code (pixel da PowerMetrics, código passado pelo Mauricio em 07/12/2026). Só carrega depois do "Aceitar"
        no aviso de cookies (LGPD: cookie de anúncio precisa de consentimento). pmCookies guarda a escolha no navegador por
        6 meses; o aviso, a troca de escolha e o evento "Contact" dos links de WhatsApp ficam em js/site.js.
@@ -63,13 +63,7 @@
 
   <title>Quem somos · Grupo PowerMetrics, Marau (RS)</title>
   <meta name="description" content="A história do Grupo PowerMetrics, o Jeito PowerMetrics e o time de consultoria, Power BI, aplicativos, IA e marketing, com base em Marau (RS).">
-  <script src="js/quem-somos.js?v=21.2" defer></script>
-  <!-- a faixa de fotos do time só existe nesta página, então a animação que faz ela correr fica aqui (o resto da
-       faixa, as pausas e o movimento reduzido estão no styles.css) -->
-  <style>
-    @keyframes bastidores-corre { to { transform: translateX(-50%); } }
-    .bastidores-trilho { animation: bastidores-corre 96s linear infinite; }
-  </style>
+  <script src="js/quem-somos.js?v=21.3" defer></script>
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://powermetrics.com.br/#empresa","name":"Grupo PowerMetrics","alternateName":"PowerMetrics","slogan":"Um dos maiores ecossistemas de crescimento empresarial do norte gaúcho","url":"https://powermetrics.com.br/","logo":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","image":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","description":"Consultoria empresarial, Power BI, aplicativos, inteligência artificial e marketing (PMAS) num time só, com base em Marau (RS).","foundingDate":"2023","email":"consultoria@powermetrics.com.br","telephone":"+55 54 99214-2970","address":{"@type":"PostalAddress","streetAddress":"Rua Padres Capuchinhos, 785","addressLocality":"Marau","addressRegion":"RS","postalCode":"99150-000","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:00","closes":"17:18"}],"areaServed":[{"@type":"State","name":"Rio Grande do Sul"},{"@type":"State","name":"Santa Catarina"},{"@type":"Country","name":"Brasil"}],"sameAs":["https://www.instagram.com/powermetrics_id/","https://www.facebook.com/powermetrics","https://www.linkedin.com/company/powermetricsconsultoria/"],"knowsAbout":["Consultoria empresarial","Power BI","Business Intelligence","Aplicativos sob medida","Integração de sistemas","Inteligência artificial","Automação de processos","Marketing","Tráfego pago"]}]</script>
 </head>
 <body class="pagina-interna pagina-quem-somos">
@@ -285,14 +279,14 @@
 
           <ul class="pessoas">
           <li class="pessoa" data-frentes="01,02,03,04,05" data-especialidade="Ecossistema de crescimento empresarial">
-            <div class="pessoa-foto pessoa-sem-foto" aria-hidden="true"><span>NP</span><img src="assets/simbolo-powermetrics.svg" alt=""></div>
+            <div class="pessoa-foto pessoa-com-foto" aria-hidden="true"><img src="assets/fotos/equipe/neimar-perin.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
             <p class="pessoa-nome">Neimar Perin </p>
             <p class="pessoa-cargo">Gerente Comercial</p>
             <p class="pessoa-frentes"><b>01</b>Consultoria <b>02</b>Power BI <b>03</b>Aplicativos <b>04</b>IA <b>05</b>Marketing</p>
             
           </li>
           <li class="pessoa" data-frentes="02,03,04" data-especialidade="Soluções tecnológicas">
-            <div class="pessoa-foto pessoa-sem-foto" aria-hidden="true"><span>GP</span><img src="assets/simbolo-powermetrics.svg" alt=""></div>
+            <div class="pessoa-foto pessoa-com-foto" aria-hidden="true"><img src="assets/fotos/equipe/guilherme-pilatti.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></div>
             <p class="pessoa-nome">Guilherme C. Pilatti <a class="pessoa-link" href="https://br.linkedin.com/in/guilherme-castioni-pilatti-402081109" aria-label="LinkedIn de Guilherme C. Pilatti">in</a></p>
             <p class="pessoa-cargo">Sócio desenvolvedor</p>
             <p class="pessoa-frentes"><b>02</b>Power BI <b>03</b>Aplicativos <b>04</b>IA</p>
@@ -351,15 +345,6 @@
         </div>
       </div>
       <svg class="equipe-fio" aria-hidden="true"></svg>
-
-      <!-- o dia a dia do time: a faixa corre devagar; para com o mouse em cima, com o botão e fora da tela -->
-      <div class="bastidores">
-<div class="bastidores-janela"><div class="bastidores-trilho"><ul class="bastidores-lista" aria-label="Fotos de exemplo do dia a dia do time"><li class="bastidores-foto" style="--a: 3 / 2; --r: -2.0deg; --y: 0px"><img src="assets/fotos/exemplo/bastidores-1.webp" alt="Pessoas trabalhando de notebook numa mesa comprida de madeira" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 4 / 5; --r: 1.6deg; --y: 18px"><img src="assets/fotos/exemplo/bastidores-2.webp" alt="Três colegas em volta dos notebooks, sorrindo" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 3 / 2; --r: -1.0deg; --y: -10px"><img src="assets/fotos/exemplo/bastidores-3.webp" alt="Dois colegas de pé conversam com outros dois sentados à mesa" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 1 / 1; --r: 2.2deg; --y: 12px"><img src="assets/fotos/exemplo/bastidores-4.webp" alt="Mãos no teclado de dois notebooks" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 3 / 2; --r: -1.6deg; --y: -14px"><img src="assets/fotos/exemplo/bastidores-5.webp" alt="Time reunido em volta de um notebook, numa mesa do escritório" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 4 / 5; --r: 1.0deg; --y: 8px"><img src="assets/fotos/exemplo/bastidores-6.webp" alt="Equipe de pé em volta de uma mesa, apontando pra tela" width="900" height="600" loading="lazy" decoding="async"></li></ul><ul class="bastidores-lista" aria-hidden="true"><li class="bastidores-foto" style="--a: 3 / 2; --r: -2.0deg; --y: 0px"><img src="assets/fotos/exemplo/bastidores-1.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 4 / 5; --r: 1.6deg; --y: 18px"><img src="assets/fotos/exemplo/bastidores-2.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 3 / 2; --r: -1.0deg; --y: -10px"><img src="assets/fotos/exemplo/bastidores-3.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 1 / 1; --r: 2.2deg; --y: 12px"><img src="assets/fotos/exemplo/bastidores-4.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 3 / 2; --r: -1.6deg; --y: -14px"><img src="assets/fotos/exemplo/bastidores-5.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></li><li class="bastidores-foto" style="--a: 4 / 5; --r: 1.0deg; --y: 8px"><img src="assets/fotos/exemplo/bastidores-6.webp" alt="" width="900" height="600" loading="lazy" decoding="async"></li></ul></div></div>
-        <div class="conteiner bastidores-pe">
-          <button class="tempo-botao" type="button" aria-pressed="false" aria-label="Pausar a faixa de fotos"><i aria-hidden="true"></i></button>
-          <span class="selo">Fotos de exemplo</span>
-        </div>
-      </div>
     </section>
 
     <section class="cta-final cta-simples" aria-labelledby="cta-titulo">
@@ -414,7 +399,6 @@
         <a href="politica-de-privacidade.html" data-pagina="privacidade">Política de privacidade</a>
         <button type="button" data-cookies-abrir>Preferências de cookies</button>
       </span>
-      <span>Prévia do site novo, em construção</span>
     </div>
   </footer>
 
