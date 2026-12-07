@@ -24,6 +24,24 @@
     })();
   </script>
   <script src="js/site.js?v=21" defer></script>
+  <!-- Meta Pixel Code (pixel da PowerMetrics, código passado pelo Mauricio em 07/12/2026). O "if" em volta é nosso:
+       não dispara no servidor local nem em navegador automatizado (os testes), pra visita de teste não entrar nos
+       números das campanhas. O <noscript> fica no começo do <body>, em partes/topo.html. -->
+  <script>
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !navigator.webdriver) {
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2129208747987661');
+  fbq('track', 'PageView');
+  }
+  </script>
+  <!-- End Meta Pixel Code -->
 
   <title>Quem somos · Grupo PowerMetrics, Marau (RS)</title>
   <meta name="description" content="A história do Grupo PowerMetrics, o Jeito PowerMetrics e o time de consultoria, Power BI, aplicativos, IA e marketing, com base em Marau (RS).">
@@ -37,6 +55,12 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://powermetrics.com.br/#empresa","name":"Grupo PowerMetrics","alternateName":"PowerMetrics","slogan":"Um dos maiores ecossistemas de crescimento empresarial do norte gaúcho","url":"https://powermetrics.com.br/","logo":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","image":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","description":"Consultoria empresarial, Power BI, aplicativos, inteligência artificial e marketing (PMAS) num time só, com base em Marau (RS).","foundingDate":"2023","email":"consultoria@powermetrics.com.br","telephone":"+55 54 99214-2970","address":{"@type":"PostalAddress","streetAddress":"Rua Padres Capuchinhos, 785","addressLocality":"Marau","addressRegion":"RS","postalCode":"99150-000","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:00","closes":"17:18"}],"areaServed":[{"@type":"State","name":"Rio Grande do Sul"},{"@type":"State","name":"Santa Catarina"},{"@type":"Country","name":"Brasil"}],"sameAs":["https://www.instagram.com/powermetrics_id/","https://www.facebook.com/powermetrics","https://www.linkedin.com/company/powermetricsconsultoria/"],"knowsAbout":["Consultoria empresarial","Power BI","Business Intelligence","Aplicativos sob medida","Integração de sistemas","Inteligência artificial","Automação de processos","Marketing","Tráfego pago"]}]</script>
 </head>
 <body class="pagina-interna pagina-quem-somos">
+  <!-- Meta Pixel Code: a parte de quem navega sem JavaScript (o script está em partes/cabeca.html). Fica no <body>:
+       no <head>, um <img> dentro do <noscript> fecha o cabeçalho antes da hora pra quem lê a página sem JavaScript. -->
+  <noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=2129208747987661&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
   <header class="topo">
     <a class="marca" href="./" aria-label="Grupo PowerMetrics, início">

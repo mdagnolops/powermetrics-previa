@@ -24,6 +24,24 @@
     })();
   </script>
   <script src="js/site.js?v=21" defer></script>
+  <!-- Meta Pixel Code (pixel da PowerMetrics, código passado pelo Mauricio em 07/12/2026). O "if" em volta é nosso:
+       não dispara no servidor local nem em navegador automatizado (os testes), pra visita de teste não entrar nos
+       números das campanhas. O <noscript> fica no começo do <body>, em partes/topo.html. -->
+  <script>
+  if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && !navigator.webdriver) {
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '2129208747987661');
+  fbq('track', 'PageView');
+  }
+  </script>
+  <!-- End Meta Pixel Code -->
 
   <title>Grupo PowerMetrics · Ecossistema de crescimento</title>
   <meta name="description" content="Consultoria empresarial, Power BI, aplicativos, inteligência artificial e marketing (PMAS) num time só. Grupo PowerMetrics, Marau (RS): um dos maiores ecossistemas de crescimento empresarial do norte gaúcho.">
@@ -45,6 +63,12 @@
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://powermetrics.com.br/#empresa","name":"Grupo PowerMetrics","alternateName":"PowerMetrics","slogan":"Um dos maiores ecossistemas de crescimento empresarial do norte gaúcho","url":"https://powermetrics.com.br/","logo":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","image":"https://powermetrics.com.br/assets/grupo-powermetrics.svg","description":"Consultoria empresarial, Power BI, aplicativos, inteligência artificial e marketing (PMAS) num time só, com base em Marau (RS).","foundingDate":"2023","email":"consultoria@powermetrics.com.br","telephone":"+55 54 99214-2970","address":{"@type":"PostalAddress","streetAddress":"Rua Padres Capuchinhos, 785","addressLocality":"Marau","addressRegion":"RS","postalCode":"99150-000","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"13:00","closes":"17:18"}],"areaServed":[{"@type":"State","name":"Rio Grande do Sul"},{"@type":"State","name":"Santa Catarina"},{"@type":"Country","name":"Brasil"}],"sameAs":["https://www.instagram.com/powermetrics_id/","https://www.facebook.com/powermetrics","https://www.linkedin.com/company/powermetricsconsultoria/"],"knowsAbout":["Consultoria empresarial","Power BI","Business Intelligence","Aplicativos sob medida","Integração de sistemas","Inteligência artificial","Automação de processos","Marketing","Tráfego pago"]},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Preciso contratar tudo de uma vez?","acceptedAnswer":{"@type":"Answer","text":"Não. A maioria começa por uma frente, quase sempre a que está pesando mais no dia a dia. A vantagem de ser um time só aparece depois: quando chega a hora de outra frente, ninguém precisa aprender a sua empresa do zero."}},{"@type":"Question","name":"Vocês são uma agência?","acceptedAnswer":{"@type":"Answer","text":"Não. O marketing aqui segue o PMAS, que é um processo de implantação: começa entendendo a empresa, o público e o comercial, e só depois vai pras redes e pro tráfego pago. Ele não começa com uma postagem no Instagram."}},{"@type":"Question","name":"Já contratei agência e só ouvi promessa. Por que seria diferente?","acceptedAnswer":{"@type":"Answer","text":"Porque o marketing conversa com o caixa. Cada fase do PMAS tem prazo e entrega, e o resultado é medido em indicadores ligados às vendas, não em curtida. E quando o problema é no comercial ou no processo, a consultoria e a tecnologia estão no mesmo time pra resolver."}},{"@type":"Question","name":"Quero sair das planilhas. Por onde começo?","acceptedAnswer":{"@type":"Answer","text":"Pelo painel. A gente liga o Power BI no seu sistema e nas planilhas que existem hoje, e em até 15 dias você vê uma primeira versão com os seus números. Depois, o que ainda depende de planilha vira aplicativo ou automação."}},{"@type":"Question","name":"Dá pra integrar os sistemas que eu já uso?","acceptedAnswer":{"@type":"Answer","text":"Na maioria dos casos, sim. A frente de Aplicativos faz integração com ERP e comunicação entre sistemas, pra informação não precisar ser digitada duas vezes."}},{"@type":"Question","name":"Vocês fazem aplicativo personalizado?","acceptedAnswer":{"@type":"Answer","text":"Fazem. Aplicativo sob medida pro jeito que a sua equipe trabalha, no celular ou no computador. A primeira versão funcionando sai em cerca de 15 dias."}},{"@type":"Question","name":"Posso automatizar os pedidos de venda e tirar o retrabalho?","acceptedAnswer":{"@type":"Answer","text":"Pode. Pedido que chega por WhatsApp, foto ou planilha pode entrar direto no sistema, com aplicativo ou com IA, e a equipe só confere. O retrabalho de digitar de novo some."}},{"@type":"Question","name":"Meus dados ficam seguros num aplicativo?","acceptedAnswer":{"@type":"Answer","text":"Ficam. Cada pessoa acessa só o que precisa, com login, e os dados da empresa são tratados dentro da LGPD."}},{"@type":"Question","name":"Vocês atendem fora da região?","acceptedAnswer":{"@type":"Answer","text":"Sim. Presencialmente, em todo o norte do Rio Grande do Sul e no sul de Santa Catarina. Online, no Brasil inteiro."}},{"@type":"Question","name":"Por que um ecossistema, e não um fornecedor pra cada coisa?","acceptedAnswer":{"@type":"Answer","text":"Porque o problema do cliente não respeita departamento. Pode parecer marketing e ser processo, parecer financeiro e ser falta de dado. Quando consultoria, dados, tecnologia e marketing trabalham juntos, ninguém precisa ficar conectando as pontas, nem você."}}]}]</script>
 </head>
 <body id="inicio" class="pagina-inicio">
+  <!-- Meta Pixel Code: a parte de quem navega sem JavaScript (o script está em partes/cabeca.html). Fica no <body>:
+       no <head>, um <img> dentro do <noscript> fecha o cabeçalho antes da hora pra quem lê a página sem JavaScript. -->
+  <noscript><img height="1" width="1" style="display:none" alt=""
+  src="https://www.facebook.com/tr?id=2129208747987661&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
   <a class="pular-conteudo" href="#conteudo">Ir para o conteúdo</a>
   <header class="topo">
     <a class="marca" href="./" aria-label="Grupo PowerMetrics, início">
